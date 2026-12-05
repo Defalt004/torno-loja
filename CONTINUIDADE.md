@@ -1,6 +1,16 @@
 # TORNO · continuidade
 
-## Estado atual (05/12/2026)
+## Estado atual (05/12/2026, à tarde)
+
+**Publicada** a pedido do Nicolas: https://torno-loja.vercel.app (Vercel, projeto `torno-loja`, deploy automático a cada push na `main`
+de https://github.com/Defalt004/torno-loja). Banco: Supabase na nuvem, projeto `torno-loja` (ref `tamgrhbkpkiikwkoadhg`,
+São Paulo, plano gratuito), criado com autorização escrita do Nicolas. Variáveis de produção em `.env.vercel` (fora do git).
+Verificado no endereço público: páginas 200 em 1440 e 390 sem erro de console nem estouro, hero 3D carrega, CSP/HSTS/
+X-Frame-Options, og:image absoluto, CSRF 403, webhook sem assinatura 400, e os 38 testes pgTAP rodados no banco da nuvem.
+CI do GitHub verde (gitleaks, Semgrep com actions fixadas por SHA, tipos, testes, pgTAP).
+Ainda não há conta de admin na nuvem (criar só com o ok do Nicolas).
+
+## Estado anterior (05/12/2026, manhã)
 
 Loja de demonstração **construída e rodando no Docker Desktop** em http://localhost:3080 (contêiner `torno-loja`),
 com Supabase local (`npx supabase start`, projeto `torno`, Studio em http://127.0.0.1:54323).
