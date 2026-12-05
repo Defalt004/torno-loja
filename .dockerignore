@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.env
+.env.*
+media/masters
+shots
+tests-browser
+.taste-skill
+supabase/.temp
+supabase/.branches
+*.log
+scripts/_*.tmp.mjs

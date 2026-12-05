@@ -1,0 +1,26 @@
+# Sobe a loja em http://localhost:3080. O Supabase local roda à parte (npx supabase start), também no Docker Desktop.
+# Uso: npm run env:docker  &&  docker compose --env-file .env.docker up --build -d
+services:
+  web:
+    build:
+      context: .
+      args:
+        SUPABASE_URL: http://host.docker.internal:54321
+        SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY}
+        SITE_URL: http://localhost:3080
+      extra_hosts:
+        - host.docker.internal:host-gateway
+    image: torno-loja:local
+    container_name: torno-loja
+    env_file: .env.docker
+    environment:
+      PSP_WEBHOOK_URL: http://127.0.0.1:3080/api/webhooks/psp
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    ports:
+      - "3080:3080"
+    # sem read_only: o Next grava o cache de ISR em .next/ (usuário sem root, sem capacidades extras)
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    restart: unless-stopped
