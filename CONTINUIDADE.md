@@ -8,7 +8,13 @@ São Paulo, plano gratuito), criado com autorização escrita do Nicolas. Variá
 Verificado no endereço público: páginas 200 em 1440 e 390 sem erro de console nem estouro, hero 3D carrega, CSP/HSTS/
 X-Frame-Options, og:image absoluto, CSRF 403, webhook sem assinatura 400, e os 38 testes pgTAP rodados no banco da nuvem.
 CI do GitHub verde (gitleaks, Semgrep com actions fixadas por SHA, tipos, testes, pgTAP).
-Ainda não há conta de admin na nuvem (criar só com o ok do Nicolas).
+Conta do Nicolas promovida a admin na nuvem (ele se cadastrou no site).
+Login com Google publicado (`/auth/google` -> Supabase OAuth PKCE -> `/auth/callback`); falta o Nicolas criar o OAuth Client no
+Google Cloud e colar ID e segredo no painel do Supabase (Auth > Providers > Google). Redirect no Google:
+`https://tamgrhbkpkiikwkoadhg.supabase.co/auth/v1/callback`. O `config.jsonc` não tem bloco `google` de propósito: assim o
+`supabase config push` não desliga o provedor configurado no painel.
+Atenção: `supabase projects api-keys` sem `--reveal` devolve a chave secreta mascarada; na primeira publicação ela foi para a
+Vercel assim e o service_role falhava calado (limite de requisições aberto). Corrigido com `--reveal` e redeploy; 429 conferido.
 
 ## Estado anterior (05/12/2026, manhã)
 
