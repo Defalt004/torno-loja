@@ -15,3 +15,6 @@ scripts/_*.tmp.mjs
 supabase/.temp/
 supabase/.branches/
 test-results/
+
+.vercel
+.env*

@@ -24,9 +24,10 @@ export function Footer() {
           <Link href="/conta" className="link-draw w-fit">Meus pedidos</Link>
         </div>
         <div className="flex flex-col gap-3 text-[14px] text-ink-2">
-          <span className="label">Pagamento</span>
+          <span className="label">Ateliê e pagamento</span>
           <span>Pix com 5% de desconto</span>
           <span>Cartão em até 10x sem juros</span>
+          <span>Ateliê no bairro Santa Tereza, Belo Horizonte</span>
           <span>contato@torno.example</span>
         </div>
       </div>
