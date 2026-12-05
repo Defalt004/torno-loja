@@ -38,6 +38,8 @@ export function OrderPayment({ orderId, method, pixCode, qrSvg }: { orderId: str
         <>
           <span className="display text-[30px]">Pague com Pix</span>
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+            {/* SVG do QR gerado no servidor pela biblioteca qrcode a partir do código do PSP; sem entrada do usuário. */}
+            {/* nosemgrep: typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml */}
             {qrSvg ? <div className="h-44 w-44 shrink-0 rounded-[4px] bg-[#f0e6da] p-2" dangerouslySetInnerHTML={{ __html: qrSvg }} aria-label="QR Code do Pix de demonstração" role="img" /> : null}
             <div className="flex min-w-0 flex-col gap-2">
               <span className="label">Pix copia e cola</span>

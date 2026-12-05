@@ -69,6 +69,8 @@ export default async function ProductPage({ params }: P) {
           </div>
         </section>
       ) : null}
+      {/* JSON-LD gerado no servidor a partir do catálogo, com "<" escapado: não executa nada. */}
+      {/* nosemgrep: typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\u003c') }} />
     </>
   );

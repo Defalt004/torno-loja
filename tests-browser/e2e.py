@@ -134,7 +134,7 @@ with sync_playwright() as p:
     pb = ctxb.new_page()
     email_b = f'b-{uuid.uuid4().hex[:8]}@teste.example'
     pb.goto(f'{BASE}/criar-conta')
-    pb.fill('#name', 'Cliente B'); pb.fill('#email', email_b); pb.fill('#password', 'senha-forte-B-123')
+    pb.fill('#name', 'Cliente B'); pb.fill('#email', email_b); pb.fill('#password', 'B-' + uuid.uuid4().hex)
     pb.check('input[name=terms]')
     pb.click('[data-testid=enviar-auth]')
     pb.wait_for_url(lambda u: urlparse(u).path == '/conta', timeout=20000)
